@@ -42,8 +42,44 @@ Run through this checklist on rendered screenshots or live device/emulator:
       CTA; content clears status bar, cutout, gesture bar, and floating dock.
 - [ ] **Worst-case data**: Tested with 0 items (empty), 2-line titles, huge
       numbers (`$128,450.90`), missing photos, and offline mode.
+- [ ] **Input & autofill**: Password managers/autofill hints work; paste is
+      allowed in every field (password, confirm, OTP); inputs normalize forgiving
+      formats and clear errors once corrected; failed submits preserve values.
+- [ ] **Forms & focus**: Multi-error submit focuses/announces a linked error
+      summary (or first invalid field); modal dialogs move and restore TalkBack
+      focus sensibly.
+- [ ] **Stable touch feedback**: Tap feedback appears within `80–150ms` (ripple/
+      opacity/elevation); pressed/selected states never shift layout bounds or
+      cause jitter; disabled controls remain legible.
+- [ ] **Touch & gesture safety**: Targets are `≥48dp` with `≥8dp` spacing;
+      horizontal carousels don't conflict with system back-edge gestures.
+- [ ] **Motion & auto-play**: Auto-rotating banners/videos expose Pause/Stop,
+      stop on touch, and respect reduced motion.
+- [ ] **Accessibility semantics**: Decorative icons beside text are hidden from
+      the accessibility tree; standalone meaningful icons have labels and `≥3:1`
+      contrast; no status relies on color alone; brand logos are official and
+      unmodified.
+- [ ] **Scrim legibility**: Modal/drawer/tooltip scrim opacity is measured
+      against the actual photo/gradient background (not a fixed guess) and keeps
+      foreground text `≥4.5:1`.
+- [ ] **Placeholder & labels**: No placeholder-only field labels; realistic
+      sample data used in previews/screenshots.
 - [ ] **Build & Lint**: `assembleDebug` passes; before release, `assembleRelease`
       and `lintVitalRelease` pass with zero broken bundled assets.
+
+### Auto-Fail Guardrails (Fix Before Any Visual Polish)
+Any of these blocks a "ship-ready" verdict regardless of aesthetics:
+1. Blocking paste, autofill, or password managers—or wiping form input on error.
+2. Multi-error form that neither focuses nor announces an error summary / first
+   invalid field.
+3. Auto-rotating content with no pause/stop control or ignoring reduced motion.
+4. Pressed/selected feedback that shifts layout bounds or causes visible jitter.
+5. Interactive targets smaller than `48dp`, missing icon labels, or decorative
+   icons announced by TalkBack.
+6. Meaningful icons/control borders below `3:1` contrast, or scrims whose text
+   fails `4.5:1` against the real background.
+7. Dead decorative controls, unverified visual-QA claims, or legacy library/
+   icon-font imports into a new project.
 
 ---
 

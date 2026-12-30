@@ -24,7 +24,8 @@ to opacity or color channels (overshooting alpha looks like a flicker bug).
 - Every primary CTA, bento card, and circular action button should respond on
   `ACTION_DOWN` / press with a subtle `0.97f` scale compression (`~100ms`) plus
   native Android ripple/state layer, springing cleanly back to `1.0f` on
-  release.
+  release. Press feedback must land within `80–150ms`, stay readable in disabled
+  state, and **never shift layout bounds or jiggle surrounding content**.
 
 ### B. Morphing Floating Bottom Dock
 - When switching tabs in a floating capsule dock, smoothly animate the active
@@ -64,6 +65,23 @@ to opacity or color channels (overshooting alpha looks like a flicker bug).
   - Never run high-frequency looping animations across multiple cards at once—
     it drains battery and creates visual fatigue.
 
+### G. Carousels, Scroll-Linked Chrome & Pull-to-Refresh
+- **Snap carousel**: Neighbor cards interpolate scale (`0.92–0.96`) and alpha
+  (`65–80%`) directly with page offset; snap settles in `≤300ms`; add a light
+  haptic tick per detent on discrete pickers.
+- **Scroll-linked header**: Collapse/pin over `200–280ms` tied to scroll;
+  parallax ≤20%; add tonal/elevation divider once scrolled `8–16dp`. Disable
+  parallax and bounce under reduced motion.
+- **Pull-to-refresh**: Apply resistance beyond the refresh threshold rather than
+  free scrolling; trigger a subtle haptic when crossing threshold; rebound
+  smoothly and stop the indicator deterministically on success/error.
+
+### H. Auto-Rotating & Autoplaying Content
+- Every auto-advancing carousel, hero banner, or looping preview must expose a
+  visible **Pause/Play** control, stop when the user interacts or focus leaves
+  the item, and disable auto-advance when reduced motion is active. Never strip
+  away user control for visual polish.
+
 ## 3. Haptic Feedback Vocabulary (Use Sparingly!)
 Haptics make software feel like precision hardware when reserved for meaningful
 moments:
@@ -76,12 +94,16 @@ moments:
 - `REJECT` (API 30+): Invalid form submission, locked lesson tap, error shake.
 
 ## 4. Performance & Reduced-Motion Compliance
+- **Timing budget**: tap/press feedback `80–150ms`; hover/state-layer color
+  crossfade `120–180ms`; standard transitions `200–300ms`; expressive spatial
+  springs perceptually resolve in `≤300ms`; chart reveals `500–700ms`.
 - Animate **only GPU-friendly properties** (`translationX/Y`, `scaleX/Y`,
   `alpha`, `rotation`, `graphicsLayer`)—never animate layout width/height
   causing per-frame re-measurement across a long `RecyclerView` or `LazyColumn`.
 - Respect Android system accessibility settings: check
   `Settings.Global.ANIMATOR_DURATION_SCALE == 0f` (or Compose motion scale).
-  When reduced motion is active, disable springs/staggers/bounces and fall back
-  to instant state updates or short `120ms` opacity crossfades.
+  When reduced motion is active, disable springs/staggers/bounces, parallax, and
+  auto-advance; fall back to instant state updates or short `120ms` opacity
+  crossfades.
 - Never let an animation block user input: navigation taps and back gestures
   must always remain interruptible.

@@ -1,0 +1,119 @@
+{
+  "$description": "W3C Design Tokens Community Group (DTCG) template for Android UI/UX Master. Map pixel dimensions to dp (layout) and px sizes to sp (typography) in Compose/XML. Keep in sync with tokens-material3-compose.kt and tokens-android-xml.xml.",
+  "color": {
+    "light": {
+      "primary": { "$type": "color", "$value": "#2563EB", "$description": "Brand primary / dominant CTA" },
+      "onPrimary": { "$type": "color", "$value": "#FFFFFF" },
+      "primaryContainer": { "$type": "color", "$value": "#DBEAFE" },
+      "onPrimaryContainer": { "$type": "color", "$value": "#172554" },
+      "surfaceCanvas": { "$type": "color", "$value": "#F8FAFC" },
+      "surfaceContainer": { "$type": "color", "$value": "#FFFFFF" },
+      "surfaceContainerHigh": { "$type": "color", "$value": "#EEF2F7" },
+      "onSurface": { "$type": "color", "$value": "#0F172A" },
+      "onSurfaceVariant": { "$type": "color", "$value": "#475569" },
+      "outlineVariant": { "$type": "color", "$value": "#CBD5E1" },
+      "success": { "$type": "color", "$value": "#15803D" },
+      "warning": { "$type": "color", "$value": "#B45309" },
+      "error": { "$type": "color", "$value": "#DC2626" },
+      "onError": { "$type": "color", "$value": "#FFFFFF" }
+    },
+    "dark": {
+      "primary": { "$type": "color", "$value": "#60A5FA" },
+      "onPrimary": { "$type": "color", "$value": "#0B1220" },
+      "primaryContainer": { "$type": "color", "$value": "#1E3A8A" },
+      "onPrimaryContainer": { "$type": "color", "$value": "#DBEAFE" },
+      "surfaceCanvas": { "$type": "color", "$value": "#0B0D12" },
+      "surfaceContainer": { "$type": "color", "$value": "#141821" },
+      "surfaceContainerHigh": { "$type": "color", "$value": "#1C222E" },
+      "specularRim": { "$type": "color", "$value": "#29FFFFFF", "$description": "16% white top-lit hairline border" },
+      "onSurface": { "$type": "color", "$value": "#F1F5F9" },
+      "onSurfaceVariant": { "$type": "color", "$value": "#94A3B8" },
+      "outlineVariant": { "$type": "color", "$value": "#334155" },
+      "success": { "$type": "color", "$value": "#4ADE80" },
+      "warning": { "$type": "color", "$value": "#FBBF24" },
+      "error": { "$type": "color", "$value": "#F87171" },
+      "onError": { "$type": "color", "$value": "#450A0A" }
+    }
+  },
+  "space": {
+    "xs": { "$type": "dimension", "$value": { "value": 4, "unit": "px" } },
+    "sm": { "$type": "dimension", "$value": { "value": 8, "unit": "px" } },
+    "md": { "$type": "dimension", "$value": { "value": 12, "unit": "px" } },
+    "base": { "$type": "dimension", "$value": { "value": 16, "unit": "px" } },
+    "lg": { "$type": "dimension", "$value": { "value": 20, "unit": "px" } },
+    "xl": { "$type": "dimension", "$value": { "value": 24, "unit": "px" } },
+    "2xl": { "$type": "dimension", "$value": { "value": 32, "unit": "px" } },
+    "touchTargetMin": { "$type": "dimension", "$value": { "value": 48, "unit": "px" }, "$description": "48dp minimum Android touch target" },
+    "touchTargetGap": { "$type": "dimension", "$value": { "value": 8, "unit": "px" } }
+  },
+  "radius": {
+    "sm": { "$type": "dimension", "$value": { "value": 12, "unit": "px" } },
+    "md": { "$type": "dimension", "$value": { "value": 16, "unit": "px" } },
+    "lg": { "$type": "dimension", "$value": { "value": 20, "unit": "px" } },
+    "xl": { "$type": "dimension", "$value": { "value": 24, "unit": "px" } },
+    "sheet": { "$type": "dimension", "$value": { "value": 28, "unit": "px" } },
+    "pill": { "$type": "dimension", "$value": { "value": 999, "unit": "px" } }
+  },
+  "motion": {
+    "duration": {
+      "tap": { "$type": "duration", "$value": { "value": 100, "unit": "ms" }, "$description": "Tap feedback 80-150ms" },
+      "fast": { "$type": "duration", "$value": { "value": 180, "unit": "ms" } },
+      "standard": { "$type": "duration", "$value": { "value": 240, "unit": "ms" } },
+      "expressive": { "$type": "duration", "$value": { "value": 420, "unit": "ms" } },
+      "chartReveal": { "$type": "duration", "$value": { "value": 600, "unit": "ms" } }
+    },
+    "easing": {
+      "standard": { "$type": "cubicBezier", "$value": [0.2, 0, 0, 1] },
+      "emphasized": { "$type": "cubicBezier", "$value": [0.05, 0.7, 0.1, 1] }
+    },
+    "spring": {
+      "$description": "Compose spring specs for spatial movement only; never overshoot alpha/color.",
+      "spatialExpressive": { "$type": "number", "$value": 0.72, "$description": "dampingRatio = 0.72, stiffness = 380" },
+      "spatialFast": { "$type": "number", "$value": 0.8, "$description": "dampingRatio = 0.80, stiffness = 700" }
+    }
+  },
+  "typography": {
+    "displayLarge": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Inter",
+        "fontSize": { "value": 36, "unit": "px" },
+        "fontWeight": 700,
+        "letterSpacing": { "value": -0.5, "unit": "px" },
+        "lineHeight": { "value": 44, "unit": "px" }
+      },
+      "$description": "Map px to sp in Android"
+    },
+    "titleLarge": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Inter",
+        "fontSize": { "value": 20, "unit": "px" },
+        "fontWeight": 600,
+        "letterSpacing": { "value": 0, "unit": "px" },
+        "lineHeight": { "value": 28, "unit": "px" }
+      }
+    },
+    "bodyLarge": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Inter",
+        "fontSize": { "value": 16, "unit": "px" },
+        "fontWeight": 400,
+        "letterSpacing": { "value": 0, "unit": "px" },
+        "lineHeight": { "value": 24, "unit": "px" }
+      }
+    },
+    "labelMedium": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Inter",
+        "fontSize": { "value": 13, "unit": "px" },
+        "fontWeight": 500,
+        "letterSpacing": { "value": 0.1, "unit": "px" },
+        "lineHeight": { "value": 18, "unit": "px" }
+      },
+      "$description": "For Persian/RTL replace family with licensed Persian font (e.g., Vazirmatn) and keep zero/positive tracking."
+    }
+  }
+}

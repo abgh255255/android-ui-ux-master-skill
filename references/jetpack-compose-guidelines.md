@@ -77,15 +77,22 @@ Never stretch phone layouts onto tablets or foldables:
 - Constrain readable forms and articles on wide screens (`widthIn(max = 560.dp)`).
 
 ## 6. State Management, Recomposition & Performance Guards
-- **Hoist state cleanly**: Pass immutable `@Immutable` UI state models down and
-  lambda events up; keep business/repository logic in `ViewModel` collecting via
-  `collectAsStateWithLifecycle()`.
+- **Stateless UI by default**: Keep composables small, pure, and stateless where
+  possible—hoist state and pass immutable `@Immutable` UI state models down and
+  lambda events up. Never put repository/network/business logic inside a UI
+  composable; collect `ViewModel` state via `collectAsStateWithLifecycle()`.
+- **State & effect rules**: Use `remember` only for transient UI state;
+  `rememberSaveable` for state that must survive configuration/process death;
+  `derivedStateOf` for state computed from other state; `LaunchedEffect(key)`
+  with real keys for side effects; `rememberUpdatedState` when a long-lived
+  effect captures a changing callback; and `DisposableEffect` for cleanup.
 - **Avoid recomposition storms**:
   - Pass state lambdas (`() -> Float`) into animated or scroll-driven
     modifiers (`Modifier.graphicsLayer { alpha = progressProvider() }`,
     `Modifier.offset { ... }`) to defer reads to layout/draw phases.
   - Always provide stable `key = { item.id }` and `contentType` in `LazyColumn`
-    / `LazyRow` / `LazyVerticalGrid`.
+    / `LazyRow` / `LazyVerticalGrid`; use `Modifier.animateItem()` for list
+    reorders instead of rebuilding adapters.
   - Wrap expensive derived calculations in `remember(keys) { ... }` or
     `derivedStateOf { ... }`.
 - **Async images**: Use Coil (`AsyncImage`) with exact sizing, crossfade, and
@@ -107,7 +114,28 @@ Never stretch phone layouts onto tablets or foldables:
   `minimumInteractiveComponentSize()` on every custom icon button, pill, and
   floating dock item.
 
-## 8. Previews & Visual QA
+## 8. Modern Compose Component APIs (Native-First)
+Prefer Foundation/M3 APIs over deprecated Accompanist or legacy Java widgets:
+- **Snap carousel / discrete picker**: `HorizontalPager` / `VerticalPager` +
+  `rememberPagerState` + `graphicsLayer` transforms, or `LazyRow` +
+  `rememberSnapFlingBehavior(LazyListSnapLayoutInfoProvider(...))`.
+- **Pull-to-refresh**: Material 3 `PullToRefreshBox(isRefreshing, onRefresh)`
+  with `PullToRefreshDefaults.Indicator`; paginate via `derivedStateOf` on
+  `LazyListState.layoutInfo` + `snapshotFlow` (no duplicate triggers).
+- **Masonry & chips**: `LazyVerticalStaggeredGrid` for varied media feeds only;
+  `FlowRow` + `InputChip`/`FilterChip` for tag input; `BadgedBox` for capped
+  badges (`99+`).
+- **Collapsing chrome**: `LargeTopAppBar` / `MediumTopAppBar` +
+  `exitUntilCollapsedScrollBehavior`; custom scroll effects via
+  `NestedScrollConnection`.
+- **Adaptive shells & drawers**: `NavigationSuiteScaffold`,
+  `ListDetailPaneScaffold`, `NavigationRail`, `ModalNavigationDrawer` /
+  `PermanentNavigationDrawer` + `NavigationDrawerItem`, with account switching
+  in a `ModalBottomSheet`.
+- **Recipes & migration details**: `references/modern-interaction-patterns.md`;
+  library selection & dependency checks: `references/modern-android-libraries.md`.
+
+## 9. Previews & Visual QA
 - Add `@Preview` functions covering:
   1. `360dp` compact phone (light & dark)
   2. `fontScale = 1.35f` enlarged typography

@@ -24,15 +24,34 @@
 - Keep login/sign-up airy and low-friction: social SSO options + clear email/
   password inputs with visible show/hide toggle, inline `Forgot Password`, and
   a single dominant CTA.
-- Use Android Autofill hints (`autofillHints`) and Credential Manager / passkey
-  support where appropriate. Never reset typed email on a wrong password error.
+- Use Android Autofill hints (`autofillHints`), Credential Manager / passkey
+  support, and password-manager-friendly fields. Never reset typed email on a
+  wrong password error; pair biometrics with a PIN/password fallback.
+- **Never block paste** in password, email confirmation, or OTP fields—validate
+  pasted values instead. OTP inputs should accept SMS autofill/one-time-code
+  paste into segmented boxes and advance/auto-submit predictably.
+- If a cognitive alternative (e.g., security question / email link) exists,
+  offer it without hiding the primary login path.
 
 ## 4. Forms, Booking & Checkout UX
 - Match keyboard input types (`email`, `numberDecimal`, `phone`, `search`) and
   IME action buttons (`Next`, `Done`, `Search`).
-- Keep field labels persistent (never rely solely on disappearing placeholders).
+- Keep field labels **persistent**—never rely solely on disappearing placeholders.
+- **Validation timing & recovery**: Don't show errors on first keystroke or on
+  leaving an untouched empty field; validate filled fields on blur and required
+  fields on submit. Use forgiving input normalization (trim spaces, accept
+  hyphens/brackets in phone numbers/cards, preserver accents/apostrophes).
+- **Never block paste** in any input. Clear inline errors the moment a corrected
+  value passes validation (including dependent confirms). On failed submit keep
+  every entered value (secrets may be excluded) and never reload an empty form.
 - Validate close to the error source with actionable recovery copy (*"Card
-  expired — check MM/YY"* instead of *"Invalid input"*).
+  expired — check MM/YY"* instead of *"Invalid input"*). For multi-error
+  submits, focus and announce a linked error summary (or the first invalid field)
+  via a TalkBack live region so users aren't left hunting.
+- **Payment / card & PIN microflows**: Auto-format card groups, detect brand,
+  use numeric keyboards, show card errors inline, and keep PIN/OTP cells
+  segmented with paste + autofill support; give haptic reject feedback on wrong
+  submission without clearing valid fields.
 - For appointment booking or checkout: show the selected item/provider summary,
   clear total amount, transparent fees, and a clear post-action confirmation
   receipt with next step (`View Booking`, `Track Order`, `Done`).
@@ -58,7 +77,8 @@
 ## 7. Feedback, Loading & Long-Running Tasks
 - **Skeletons over generic spinners**: Use shape-matched shimmer placeholders
   whenever layout geometry is known; reserve indeterminate spinners for tiny
-  button-inline states.
+  button-inline states, and don't flash a spinner for near-instant work—use
+  stable busy state / accessible announcements instead.
 - **Actionable feedback**:
   - Inline validation for form fields.
   - `Snackbar` (positioned above floating docks!) for brief confirmations and
@@ -68,6 +88,10 @@
     `OK` / `Cancel`).
 - **Long jobs (uploads, AI transcription, exports, workouts)**: Show current
   stage, real progress, safe cancellation, and process-death recovery.
+- **Press & disabled clarity**: Interactive elements respond within `80–150ms`
+  with ripple/opacity/elevation feedback without changing layout bounds.
+  Disabled controls remain clearly labeled and visibly distinct from enabled
+  ones—not just lower opacity that fails contrast.
 
 ## 8. Empty, Error & Offline-First States
 Every screen must handle all four non-happy states deliberately:
@@ -81,12 +105,29 @@ Every screen must handle all four non-happy states deliberately:
    unit, personal record, level up) cleanly with a single forward CTA—never
    punish legitimate breaks with guilt-inducing streak losses.
 
-## 9. Accessibility & Localization Checklist
-- Explicit `contentDescription` for meaningful icons/images; mark decorative
-  glows/illustrations as non-important for accessibility.
+## 9. Accessibility, Touch & Localization Checklist
+- **Touch targets & spacing**: `≥48dp` hit area on every interactive control
+  (expand hit area when the glyph is smaller) with `≥8dp` spacing between
+  adjacent targets. Keep vertical scroll primary; horizontal swipe carousels
+  must not fight system back-edge gestures.
+- **Contextual semantics**: Hide decorative icons beside visible text from the
+  accessibility tree; give meaningful standalone icons a clear label and
+  icon-only controls an accessible name plus selected/pressed/expanded state.
+  Meaningful icons and control boundaries maintain `≥3:1` contrast.
+- **Modal & dialog focus**: Move TalkBack focus into a modal on open, keep
+  background content unreachable while open, dismiss via back/outside tap, and
+  return focus to the trigger on close.
+- **Never color alone**: Pair selection, error, stock, and chart states with a
+  shape/icon/text cue. Use official, unmodified brand logos with proper clear
+  space.
+- **Measured scrims**: Measure composed contrast against the real background
+  (photography, gradients, glass) and strengthen the scrim until text stays
+  `≥4.5:1`; never reuse a fixed opacity guess.
 - Logical TalkBack focus order across bento grids, overlapping sheets, and
-  sticky bottom bars.
+  sticky bottom bars. Auto-rotating carousels/content provide pause/stop
+  controls and stop on touch or reduced motion.
 - Never concatenate translated sentence fragments; use Android string format
   placeholders (`%1$s`, `%2$d`) and `<plurals>`.
 - Use locale-aware currency, date, time, and number formatting, and verify full
-  RTL mirroring across mixed-direction content.
+  RTL mirroring across mixed-direction content (declare `full` / `partial` /
+  `caveats` in the project brief).

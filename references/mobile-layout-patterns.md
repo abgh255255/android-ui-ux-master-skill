@@ -84,11 +84,18 @@ checkout summaries):
 - Use `RecyclerView` / `LazyColumn` for all dynamic collections.
 - **Peek-a-boo horizontal carousels**: Always show `15–25%` of the next card
   peeking at the trailing edge so scrollability is self-evident without arrows.
+  For centered discrete pickers, pair this with neighbor scale/alpha falloff,
+  decisive snap fling, and `PagerSnapHelper`/`rememberSnapFlingBehavior`
+  (`references/modern-interaction-patterns.md`).
 - **Row hierarchy**: Leading visual (`40–48dp` rounded thumbnail or tinted icon
   tile) -> Primary title + concise single-line metadata -> Trailing value or
   single contextual action (`Pay Now`, `Continue`, `↗`, directional arrow).
 - Don't wrap every list row in an independent elevated card when a clean
   grouped container with subtle dividers scans faster.
+- **Scroll-linked chrome & pull-to-refresh**: Collapse large headers smoothly
+  into a compact pinned toolbar (`LargeTopAppBar`/`AppBarLayout.liftOnScroll`),
+  and keep pull-to-refresh indicators bounded with explicit footer states
+  (*Loading / Retry / End*)—never endless spinners or conflicting nested scrolls.
 
 ## 7. Tabs, Segmented Controls & Filter Chips
 - **Segmented pill switches** (`Day | Week | Month | Year`, `Auto | Cool | Heat`,
@@ -120,12 +127,18 @@ checkout summaries):
 ## 10. Adaptive Phone-to-Tablet & Foldable Composition
 Never stretch a phone layout across a `600dp+` tablet or unfolded foldable:
 - **Compact (`<600dp`)**: Single-column vertical flow, floating or anchored
-  bottom nav, modal bottom sheets.
+  bottom nav, modal bottom sheets. Keep primary 3–5 destinations in the bottom
+  dock; reserve a drawer for secondary destinations or dense pro/utility apps.
 - **Medium (`600–839dp`)**: Left/Start **Navigation Rail**, 2-column grids,
   centered constrained forms (`maxWidth 560dp`).
 - **Expanded (`≥840dp`)**: Persistent Navigation Rail or Drawer (e.g., Parent
   Analytics Dashboard alongside left nav rail, 4-column KPI strip, side-by-side
   progress bars + weekly chart, or List-Detail dual pane).
+- **Account/workspace switcher**: When multi-account support exists, place a
+  `32–40dp` avatar + 2-line account label + chevron in the drawer header (modal
+  bottom-sheet picker with checkmark on active + "Add account"). Preserve
+  expandable group state, cap badges at `99+`, and keep system back/edge-swipe
+  dismissal working (`references/modern-interaction-patterns.md`).
 
 ## 11. Pattern Selection Checklist
 - Is this destination top-level or contextual?

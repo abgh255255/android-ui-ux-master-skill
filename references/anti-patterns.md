@@ -34,6 +34,9 @@ gimmicks that hurt usability, and real Android engineering failures.
     without units, scale, or an actionable question they answer.
 12. **Overloaded hero**: Oversized decorative banner pushing the user's real
     next action completely below the fold.
+13. **Web-Bootstrap / icon-font look**: Bootstrap-style input groups, Glyph icon
+    fonts, or raw emoji used as structural icons instead of Material Symbols
+    vectors and Material 3 components.
 
 ## 2. UX & Interaction Anti-Patterns
 1. **Mystery-meat navigation**: Unfamiliar icon-only tabs/actions with no label
@@ -55,6 +58,18 @@ gimmicks that hurt usability, and real Android engineering failures.
    with no guidance, or generic "Error occurred" with no retry button.
 9. **Guilt-driven gamification**: Punishing legitimate breaks in adult learning
    or wellness apps with harsh red streak-loss warnings.
+10. **Blocking paste or password managers**: Cancelling paste in password/OTP/
+    confirmation fields, ignoring `autofillHints`, or wiping valid input after a
+    failed submit.
+11. **Auto-rotating content with no control**: Carousels/loops that advance
+    without a visible pause/play control, keep running on touch, or ignore
+    reduced-motion settings.
+12. **Layout-shifting press states**: Scale/ripple transitions that move
+    surrounding content or jitter; slow press feedback (>150ms) or disabled
+    states indistinguishable from enabled ones.
+13. **Navigation & gesture overreach**: Hiding primary 3–5 tabs in a drawer on
+    compact phones, cascading menus deeper than 2 levels, pull-to-refresh
+    enabled on static screens, or an endless refresh spinner blocking content.
 
 ## 3. Layout & Ergonomic Anti-Patterns
 1. **Top-heavy primary actions**: Putting the most frequent daily CTA in the
@@ -93,6 +108,13 @@ gimmicks that hurt usability, and real Android engineering failures.
    instead of real `WindowInsets`.
 7. **Unverified visual QA claims**: Claiming a screen looks great or passed
    RTL/dark-mode QA without actually building and inspecting rendered output.
+8. **Compose state & effect leaks**: Keeping mutable state hidden inside UI
+   composables, using plain `remember` for state that must survive rotation,
+   `LaunchedEffect(Unit)` with stale keys, or missing `DisposableEffect` cleanup.
+9. **Legacy dependency imports in new code**: Adding Bootstrap/Glyph icon fonts,
+   `Android-ObservableScrollView`, or old Java carousel/refresh frameworks to
+   new Compose/AndroidX projects instead of native primitives and verified
+   modern libraries (`references/modern-android-libraries.md`).
 
 ## Correction Method
 For every defect found:

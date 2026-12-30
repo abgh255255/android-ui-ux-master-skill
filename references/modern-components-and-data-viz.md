@@ -139,3 +139,25 @@ in < 2 seconds with explicit units, scales, and active focus states.
 - **Trust & Spec Strip**: 3–4 compact uniform mini-tiles showing key specs or
   guarantees (`Range 580 km`, `Top Speed 233`, `0-100 4.4s`, `346 HP`; or
   `4-Way Stretch`, `Moisture Wicking`, `Squat Proof`, `Breathable`).
+
+## 6. Interaction Components (Recipes & Native Mapping)
+Full specs, code mapping, and legacy-to-native migration live in
+`references/modern-interaction-patterns.md`. Quick reference:
+
+- **Centered Snap Carousel / Discrete Picker**: One centered active card with
+  `16–24%` neighbor peek, neighbor scale `0.92–0.96` + alpha `65–80%`, decisive
+  snap + light detent haptic. Compose `HorizontalPager` / `LazyRow` +
+  `rememberSnapFlingBehavior`; XML `ViewPager2` / `RecyclerView` +
+  `PagerSnapHelper`. Auto-rotating banners require pause/stop control.
+- **Collapsing Header / Flexible Hero**: Large hero or search bar collapses into
+  a compact pinned toolbar; tonal divider/elevation appears after `8–16dp`
+  scroll; optional parallax `≤20%`. Compose `LargeTopAppBar` scroll behavior /
+  `NestedScrollConnection`; XML `AppBarLayout.liftOnScroll`.
+- **Pull-to-Refresh & Pagination Footer**: M3 `PullToRefreshBox` + bounded
+  `PullToRefreshDefaults.Indicator` (XML `SwipeRefreshLayout`); load-more footer
+  with explicit *Loading / Retry / End* states and accessible Refresh action.
+- **Chips, Swatches, Staggered Grid & Cascade Menu**: Wrapping `FlowRow`/
+  `ChipGroup` tag input with `48dp` remove targets; color swatches with ring +
+  checkmark non-color cue and color-name labels; `LazyVerticalStaggeredGrid` /
+  `StaggeredGridLayoutManager` for varied media feeds only; max 2-level cascade
+  menus (Compose `DropdownMenu`, XML `PopupMenu`) or switch to a bottom sheet.

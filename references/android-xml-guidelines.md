@@ -29,6 +29,21 @@ Use semantic resource names (never tied to a temporary visual color like
 - Use `LinearLayout` or `FrameLayout` for simple single-axis or stacked blocks.
 - Use `CoordinatorLayout` + `BottomSheetBehavior` or `NestedScrollView` when
   coordinating collapsing headers, sticky footers, or modal sheets.
+- **Collapsing headers**: `CoordinatorLayout` + `AppBarLayout` + `MaterialToolbar`
+  / `CollapsingToolbarLayout` with `app:liftOnScroll="true"`; avoid legacy
+  scroll-listener header hacks.
+- **Pull-to-refresh & pagination**: `SwipeRefreshLayout` wrapping `RecyclerView`,
+  load-more via `RecyclerView.OnScrollListener` guarded by an `isLoadingMore`
+  flag, with explicit *Loading / Retry / End* footer states.
+- **Snap carousel / centered selector**: `ViewPager2` or `RecyclerView` +
+  `PagerSnapHelper` / `LinearSnapHelper`; update neighbor scale/alpha via
+  `OnScrollListener` using view properties only (no layout params per frame).
+- **Drawer & account switcher**: `DrawerLayout` + `NavigationView` with a custom
+  header (avatar `32–40dp`, 2-line account label, chevron); switch accounts in a
+  `BottomSheetDialogFragment`; expandable rows via a dedicated drawable and
+  preserved expanded state.
+- **Tag/chip input**: `ChipGroup` + `Chip` with trimmed/deduplicated entries,
+  accessible remove labels, and `≥48dp` touch targets.
 - Reserve `clipChildren="false"` and `clipToPadding="false"` carefully on parent
   containers when implementing 3D subject-breakout hero cards or floating docks
   with soft shadows.
@@ -133,3 +148,22 @@ Use semantic resource names (never tied to a temporary visual color like
   light & dark modes (pills/badges/active nav icons), font scaling, Persian/RTL
   (including offset shadows), keyboard overlap, and scroll clearance above
   floating docks.
+- Verify input/autofill behavior (`android:autofillHints`, password managers,
+  OTP paste never blocked), error-summary focus/announcement on multi-error
+  submit, and that entered values survive failed submits.
+- Verify `≥48dp` targets, `≥8dp` target gaps, stable pressed/selected bounds,
+  decorative icons marked `importantForAccessibility="no"` beside text, and
+  standalone meaningful icons labeled with `≥3:1` contrast.
+- Verify auto-rotating banners/carousels provide pause/stop controls and stop on
+  touch/reduced motion; measure scrim contrast against real backgrounds.
+
+## 11. Modern Dependencies & Legacy Library Guard
+- Prefer AndroidX, Material Components, ConstraintLayout, RecyclerView,
+  ViewPager2, SwipeRefreshLayout, Coil, and MotionLayout over third-party widgets.
+- Before adding any library, run the acceptance checklist in
+  `references/modern-android-libraries.md` (maintenance, license, AGP/Gradle
+  compatibility, RTL/TalkBack, APK size, token theming).
+- Never introduce Bootstrap/Glyph icon fonts, `Android-ObservableScrollView`,
+  old Java carousel/refresh frameworks, or 2015–2017 unmaintained widgets into a
+  new or actively modernized project. Use Material Symbols vectors and native
+  behavior primitives; migrate existing legacy dependencies incrementally.

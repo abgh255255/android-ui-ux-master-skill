@@ -1,5 +1,66 @@
 # Changelog — android-ui-ux-master
 
+## Version 2.1.0
+Focused upgrade grounded in a 9-repository benchmark of Android UI libraries,
+compose/XML catalogs, and the `ui-ux-pro-max-skill` design intelligence model—
+translating proven interaction ideas to native Material 3/Compose/XML primitives
+while filtering out outdated 2015–2021 Java dependencies:
+
+- **Core Skill (`SKILL.md`)**:
+  - Added **Design Dials** (Variance, Motion, Density `1–10`) and explicit **RTL
+    compatibility levels** (`full` / `partial` / `caveats`).
+  - Added a persisted design-brief pattern: write/read
+    `design-system/MASTER.md` plus optional `design-system/pages/<screen>.md`
+    overrides in the target app repo before creating new screens.
+  - Added non-negotiable guards for real input/autofill/paste, stable touch
+    feedback, error-summary focus, measured scrims, auto-play controls, and
+    native-primitives-before-dependencies.
+  - Expanded Progressive Reference Routing Map for the new interaction and library
+    guides.
+- **New Reference Guides (`references/`)**:
+  - `modern-interaction-patterns.md`: Native-first specs and Compose/XML mapping
+    for centered snap carousels & discrete pickers, scroll-linked collapsing
+    chrome/flexible hero, pull-to-refresh/overscroll/two-level reveal, account
+    switcher/expandable drawer/badges, max-2-level cascade menus, staggered
+    grids, tag/chip input, color swatch pickers, and a legacy-to-native migration
+    table.
+  - `modern-android-libraries.md`: Capability → native-first → maintained fallback
+    table, dependency acceptance checklist (maintenance, license, compatibility,
+    RTL/TalkBack, weight, token theming), and a legacy watchlist for the 9
+    benchmarked repositories.
+- **Upgraded References (`references/`)**:
+  - `mobile-layout-patterns.md`: Added centered discrete carousel snap/transform
+    guidance and drawer/account-switcher constraints across compact/medium/
+    expanded shells.
+  - `modern-components-and-data-viz.md`: Added Section 6 interaction component
+    recipes (carousel, collapsing chrome, pull-to-refresh footer, chips, swatches,
+    staggered grids, cascade menus).
+  - `motion-and-microinteractions.md`: Added press stability rule, carousel/
+    header/pull motion timing, auto-rotating content pause/reduced-motion rule,
+    and explicit `80–300ms` timing budgets.
+  - `ux-patterns.md`: Added password-manager/paste/OTP rules, validation timing &
+    forgiving normalization, linked error-summary focus, card/PIN microflows,
+    press/disabled clarity, touch spacing, modal focus, measured scrims, and
+    expanded accessibility checklist.
+  - `design-review-rubric.md`: Expanded pre-ship QA checklist and added 7
+    **Auto-Fail Guardrails** that block a ship-ready verdict.
+  - `jetpack-compose-guidelines.md`: Added stateless-UI/state/effect rules and
+    native-first Compose component APIs (Pager/Snap, PullToRefreshBox, FlowRow,
+    NavigationSuiteScaffold, drawer/account sheet, BadgedBox, animateItem).
+  - `android-xml-guidelines.md`: Added collapsing-header/pull-to-refresh/snap/
+    drawer/chip native patterns, expanded pre-release QA items, and a modern
+    dependency / legacy-library guard.
+  - `anti-patterns.md`: Added Bootstrap/icon-font visual anti-pattern, blocking
+    paste/password managers, auto-rotating content without controls, layout-
+    shifting press states, drawer/gesture overreach, Compose state/effect leaks,
+    and legacy dependency imports.
+- **New Starter Assets (`assets/`)**:
+  - `design-brief-template.md`: Copyable Design Brief & persisted
+    `design-system/MASTER.md` + per-page override template with dials, 3-direction
+    table, tokens, motion/haptics, and pre-delivery gate.
+  - `tokens-w3c-dtcg.json`: W3C DTCG design-token export template aligned to the
+    Compose and XML token starters.
+
 ## Version 2.0.0
 Major architectural and visual-craft upgrade grounded in a 50-sample benchmark of
 modern mobile UIs and current Android engineering standards (Jetpack Compose
