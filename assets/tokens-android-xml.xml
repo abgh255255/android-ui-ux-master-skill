@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  android-ui-ux-master v2.0 — Starter Semantic Token Template (Native Android XML)
+  Adapt values to your product's chosen visual archetype. Split into:
+    - res/values/colors.xml & res/values-night/colors.xml
+    - res/values/dimens.xml
+    - res/values/themes.xml & res/values-fa/styles.xml
+-->
+<resources>
+    <!-- ==================== 1. SEMANTIC COLORS (LIGHT EXAMPLE) ==================== -->
+    <color name="surface_canvas">#FAF8F5</color>
+    <color name="surface_container_low">#F3F0EB</color>
+    <color name="surface_container">#FFFFFF</color>
+    <color name="surface_container_high">#EFECE6</color>
+    <color name="surface_floating_dock">#161820</color>
+
+    <color name="on_surface">#16181D</color>
+    <color name="on_surface_variant">#5A606D</color>
+    <color name="on_surface_muted">#878E9B</color>
+    <color name="outline_subtle">#1A16181D</color>
+    <color name="outline_strong">#3D16181D</color>
+
+    <!-- Strict fill <-> on_fill pairing (never mix primary with on_primary_container!) -->
+    <color name="brand_primary">#1F51FF</color>
+    <color name="brand_on_primary">#FFFFFF</color>
+    <color name="brand_primary_container">#E6EEFF</color>
+    <color name="brand_on_primary_container">#102B8A</color>
+
+    <color name="status_success">#16A34A</color>
+    <color name="status_warning">#D97706</color>
+    <color name="status_error">#DC2626</color>
+
+    <!-- Dark mode specular rim example (place in values-night/colors.xml):
+         surface_canvas:            #0B0D12
+         surface_container:         #141720
+         surface_container_high:    #1D212E
+         outline_specular_rim:      #24FFFFFF (14% white hairline)
+         on_surface:                #F3F5F8
+         on_surface_variant:        #A3ABB8
+    -->
+
+    <!-- ==================== 2. SPACING & SHAPE SCALE ==================== -->
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_sm">8dp</dimen>
+    <dimen name="space_md">12dp</dimen>
+    <dimen name="space_base">16dp</dimen>
+    <dimen name="space_lg">20dp</dimen>
+    <dimen name="space_xl">24dp</dimen>
+    <dimen name="space_2xl">32dp</dimen>
+
+    <dimen name="radius_sm">12dp</dimen>
+    <dimen name="radius_md">16dp</dimen>
+    <dimen name="radius_lg">24dp</dimen>
+    <dimen name="radius_sheet">28dp</dimen>
+    <dimen name="radius_pill">999dp</dimen>
+
+    <dimen name="touch_target_min">48dp</dimen>
+    <dimen name="dock_height">64dp</dimen>
+    <dimen name="dock_scroll_clearance">96dp</dimen>
+
+    <!-- ==================== 3. MATERIAL3 DUAL-FONT RULE (CRITICAL) ====================
+         Always set BOTH android:fontFamily AND unprefixed fontFamily in themes,
+         dialogs, bottom sheets, and TextAppearance styles so Material3 never
+         silently falls back to system Roboto/Noto! -->
+    <style name="Theme.App.Base" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorOnPrimary">@color/brand_on_primary</item>
+        <item name="colorPrimaryContainer">@color/brand_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/brand_on_primary_container</item>
+        <item name="android:colorBackground">@color/surface_canvas</item>
+        <item name="colorSurface">@color/surface_container</item>
+        <item name="colorOnSurface">@color/on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/on_surface_variant</item>
+
+        <!-- Replace @font/app_font_family with your licensed res/font/ resource -->
+        <item name="android:fontFamily">@font/app_font_family</item>
+        <item name="fontFamily">@font/app_font_family</item>
+    </style>
+
+    <style name="TextAppearance.App.Headline" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">@font/app_font_family</item>
+        <item name="fontFamily">@font/app_font_family</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.App.MetricTabular" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:fontFamily">@font/app_font_family</item>
+        <item name="fontFamily">@font/app_font_family</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>
